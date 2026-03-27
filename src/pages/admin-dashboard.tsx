@@ -14,23 +14,12 @@ interface Richiesta {
   descrizione: string;
 }
 
-interface Profilo {
-  id: string;
-  nome: string;
-  cognome: string;
-  codice_fiscale: string;
-  telefono: string;
-  email: string;
-  documento_id?: string; // Messo opzionale per evitare crash se la colonna non esiste
-}
-
 export default function AdminDashboard() {
   const [richieste, setRichieste] = useState<Richiesta[]>([]);
-  const [utenti, setUtenti] = useState<Profilo[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  const ADMIN_EMAIL = 'vale.dicristofaro92@gmail.com'; // La tua email
+  const ADMIN_EMAIL = 'vale.dicristofaro92@gmail.com';
 
   useEffect(() => {
     const checkAdminAndFetch = async () => {
@@ -43,33 +32,23 @@ export default function AdminDashboard() {
           return;
         }
 
-        // 2. Fetch dei dati con gestione errori specifica per colonna
-        const [contattiRes, profiliRes] = await Promise.all([
-          supabase.from('contatti').select('*').order('created_at', { ascending: false }),
-          supabase.from('profili').select('*')
-        ]);
+        const { data, error } = await supabase
+          .from('contatti')
+          .select('*')
+          .order('created_at', { ascending: false });
 
-        if (contattiRes.error) {
-          console.error("Errore Tabella Contatti:", contattiRes.error.message);
-        } else {
-          setRichieste(contattiRes.data || []);
-        }
-
-        if (profiliRes.error) {
-          console.error("Errore Tabella Profili:", profiliRes.error.message);
-        } else {
-          setUtenti(profiliRes.data || []);
-        }
-
+        if (error) throw error;
+        setRichieste(data || []);
       } catch (err) {
-        console.error("Errore generale dashboard:", err);
+        console.error("Errore dashboard:", err);
       } finally {
         setLoading(false);
       }
     };
 
     checkAdminAndFetch();
-  }, [router]); // Router è l'unica dipendenza sicura qui
+  }, [router]);
+
 
   const handleDelete = async (id: string) => {
     if (confirm("Sei sicura di voler eliminare questa richiesta?")) {
@@ -82,7 +61,16 @@ export default function AdminDashboard() {
     }
   };
 
-  if (loading) return <div className={styles.loading}>Verifica autorizzazioni...</div>;
+  if (loading) {
+    return (
+      <div className={styles.container}> {/* Il contenitore scuro dell'admin */}
+        <div className={styles.loaderContainer}>
+          <div className={styles.spinner}></div>
+          <span className={styles.loaderText}>Caricamento Dati...</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
@@ -101,13 +89,37 @@ export default function AdminDashboard() {
         <div className={styles.gridBody}>
           {richieste.map((r) => (
             <div key={r.id} className={styles.gridRow}>
-              <div className={styles.cell}>{r.created_at ? new Date(r.created_at).toLocaleDateString() : '---'}</div>
-              <div className={styles.cell} style={{ color: '#10b981' }}>{r.email_cliente}</div>
-              <div className={styles.cell}>{r.impresa}</div>
-              <div><span className={styles.badge}>{r.tipo_richiesta}</span></div>
-              <div className={styles.cell}>{r.oggetto}</div>
-              <div>
-                <button onClick={() => handleDelete(r.id)} className={styles.btnDel}>ELIMINA</button>
+
+              {/* Cella 1: Data */}
+              <div className={styles.cell} data-label="Data:">
+                {r.created_at ? new Date(r.created_at).toLocaleDateString() : '---'}
+              </div>
+
+              {/* Cella 2: Cliente (Email) */}
+              <div className={`${styles.cell} ${styles.emailCell}`} data-label="Cliente:">
+                {r.email_cliente}
+              </div>
+
+              {/* Cella 3: Impresa */}
+              <div className={styles.cell} data-label="Impresa:">
+                {r.impresa || '---'}
+              </div>
+
+              {/* Cella 4: Tipo */}
+              <div className={styles.cell} data-label="Tipo:">
+                <span className={styles.badge}>{r.tipo_richiesta}</span>
+              </div>
+
+              {/* Cella 5: Oggetto */}
+              <div className={styles.cell} data-label="Oggetto:">
+                {r.oggetto}
+              </div>
+
+              {/* Cella 6: Azioni */}
+              <div className={styles.cell} data-label="Comandi:">
+                <button onClick={() => handleDelete(r.id)} className={styles.btnDel}>
+                  ELIMINA
+                </button>
               </div>
             </div>
           ))}

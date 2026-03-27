@@ -118,6 +118,41 @@
     /* ... resto del tuo CSS desktop ... */
 }
 
+.userEmail {
+    color: #10b981;
+    /* emerald-400 */
+    font-family: monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    margin-right: 5px;
+}
+
+/* Opzionale: nascondi il nome su schermi molto piccoli se lo spazio manca */
+@media (max-width: 1024px) {
+    .userEmail {
+        display: none;
+    }
+}
+
+.divider {
+    display: none;
+    /* Di base lo nascondiamo su mobile */
+    width: 1px;
+    height: 24px;
+    background-color: #334155;
+    /* slate-700, lo stesso del bordo della nav */
+    margin: 0 0.5rem;
+}
+
+/* Lo facciamo apparire solo su Desktop */
+@media (min-width: 768px) {
+    .divider {
+        display: block;
+    }
+}
+
+
 /* Links Desktop - Nascosti di base */
 .desktopMenu {
     display: none;

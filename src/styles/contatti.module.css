@@ -1,16 +1,16 @@
 .container {
-  height: calc(100vh - 120px);
+  min-height: calc(100vh - 120px); /* Sbloccato per mobile */
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #05090f;
-  padding: 20px;
+  padding: 40px 20px; /* Più respiro sui bordi */
 }
 
 .contactCard {
   width: 100%;
   max-width: 800px;
-  padding: 40px;
+  padding: 30px 20px; /* Padding ridotto per mobile */
   background-color: #09111b;
   border-radius: 30px;
   border: 1px solid #1e293b;
@@ -18,7 +18,7 @@
 }
 
 .title {
-  font-size: 2.5rem;
+  font-size: 1.8rem; /* Titolo più piccolo su mobile */
   font-weight: 900;
   color: white;
   margin-bottom: 30px;
@@ -29,14 +29,16 @@
   color: #10b981;
 }
 
+/* GRIGLIA: 1 colonna di base (Mobile) */
 .formGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
-.fullWidth {
-  grid-column: span 2;
+/* Su mobile tutti gli elementi occupano la riga intera */
+.fullWidth, .submitBtn {
+  grid-column: span 1;
 }
 
 .label {
@@ -58,6 +60,7 @@
   color: white;
   outline: none;
   transition: border 0.3s;
+  font-size: 16px; /* Evita lo zoom forzato su iOS */
 }
 
 .input:focus, .textarea:focus {
@@ -66,10 +69,10 @@
 
 .textarea {
   resize: none;
+  min-height: 120px;
 }
 
 .submitBtn {
-  grid-column: span 2;
   background-color: #059669;
   color: white;
   padding: 16px;
@@ -92,4 +95,28 @@
   background: #09111b;
   border-radius: 30px;
   border: 1px solid #10b981;
+}
+
+/* --- MEDIA QUERIES PER DESKTOP (Sopra i 768px) --- */
+@media (min-width: 768px) {
+  .container {
+    height: calc(100vh - 120px); /* Torna altezza fissa */
+    padding: 20px;
+  }
+
+  .contactCard {
+    padding: 40px;
+  }
+
+  .title {
+    font-size: 2.5rem; /* Torna alla tua dimensione originale */
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr 1fr; /* Torna a due colonne */
+  }
+
+  .fullWidth, .submitBtn {
+    grid-column: span 2; /* Tornano a occupare tutta la larghezza */
+  }
 }

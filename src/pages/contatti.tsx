@@ -8,7 +8,7 @@ export default function Contatti() {
   const [inviato, setInviato] = useState(false);
   const [formData, setFormData] = useState({
     oggetto: '',
-    tipo_richiesta: 'Consulenza', // Default
+    tipo_richiesta: '', // Default
     impresa: '',
     descrizione: ''
   });
@@ -27,7 +27,7 @@ export default function Contatti() {
 
     // 2. Salvataggio su Supabase
     const { error: dbError } = await supabase.from('contatti').insert([{
-      user_id: user.id,
+      id: user.id,
       email_cliente: user.email,
       oggetto: formData.oggetto,
       tipo_richiesta: formData.tipo_richiesta,
@@ -90,16 +90,20 @@ export default function Contatti() {
             <input type="text" required className={styles.input} placeholder="Es: Apertura P.IVA"
               onChange={(e) => setFormData({ ...formData, oggetto: e.target.value })} />
           </div>
-
           <div className={styles.group}>
             <label className={styles.label}>Tipo Richiesta</label>
-            <select required className={styles.input}
-              onChange={(e) => setFormData({ ...formData, tipo_richiesta: e.target.value })}>
-              <option value="" disabled selected>Seleziona...</option>
+            <select
+              required
+              className={styles.input}
+              /* Usiamo value invece di selected sull'opzione */
+              value={formData.tipo_richiesta || ""}
+              onChange={(e) => setFormData({ ...formData, tipo_richiesta: e.target.value })}
+            >
+              {/* L'opzione "Seleziona..." DEVE avere value="" per combaciare con lo stato iniziale */}
+              <option value="" disabled>Seleziona...</option>
               <option value="Consulenza">Consulenza</option>
               <option value="Preventivo">Preventivo</option>
               <option value="Assistenza">Assistenza</option>
-              {/* ... altre opzioni ... */}
             </select>
           </div>
 

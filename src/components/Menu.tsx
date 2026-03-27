@@ -54,11 +54,14 @@ export default function Menu() {
         {/* MENU DESKTOP */}
         <div className={styles.desktopMenu}>
           <Link href="/" className={styles.link}>Home</Link>
-          <Link href="/dove-sono" className={styles.link}>Dove sono</Link>
           <Link href="/chi-sono" className={styles.link}>Chi sono</Link>
+          <Link href="/dove-sono" className={styles.link}>Dove sono</Link>
 
           {user ? (
             <div className="flex items-center gap-4">
+              {/* --- IL DIVISORIO AGGIUNTO QUI --- */}
+              <div className={styles.divider}></div>
+
               <Link href="/contatti" className={styles.link}>Contattami</Link>
 
               {/* DASHBOARD ADMIN DESKTOP - ECCOLO QUI */}
@@ -67,6 +70,11 @@ export default function Menu() {
                   Dashboard
                 </Link>
               )}
+
+              {/* --- NOME UTENTE (EMAIL) AGGIUNTO QUI --- */}
+              <span className={styles.userEmail}>
+                Profilo di {user.email?.split('@')[0]}
+              </span>
 
               <button onClick={handleLogout} className={styles.btnEsci}>Esci</button>
             </div>
@@ -80,8 +88,8 @@ export default function Menu() {
       {isOpen && (
         <div className={styles.mobileMenu}>
           <Link href="/" onClick={() => setIsOpen(false)} className={styles.link}>Home</Link>
-          <Link href="/dove-sono" onClick={() => setIsOpen(false)} className={styles.link}>Dove sono</Link>
           <Link href="/chi-sono" onClick={() => setIsOpen(false)} className={styles.link}>Chi sono</Link>
+          <Link href="/dove-sono" onClick={() => setIsOpen(false)} className={styles.link}>Dove sono</Link>
 
           {user ? (
             <>

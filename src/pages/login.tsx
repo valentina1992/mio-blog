@@ -9,6 +9,10 @@ export default function Auth() {
   const [isRegistering, setIsRegistering] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Sotto gli altri stati (isRegistering, loading...)
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMsg, setPopupMsg] = useState({ title: "", text: "", isError: false });
+
   // AGGIUNGI QUESTO BLOCCO:
   useEffect(() => {
     // Se l'URL contiene ?mode=login, forza il form su Login
@@ -38,7 +42,7 @@ export default function Auth() {
     try {
       await emailjs.send(
         'service_g8rb6u4',   // Sostituisci con il tuo Service ID di EmailJS
-        'service_g8rb6u4',  // Sostituisci con il tuo Template ID
+        'template_fq8mkns',  // Sostituisci con il tuo Template ID
         {
           admin_name: "Valentina",
           user_full_name: `${data.nome} ${data.cognome}`,
@@ -62,10 +66,25 @@ export default function Auth() {
     if (isRegistering) {
       // 1. Controllo Password
       if (formData.password !== formData.confirmPassword) {
-        alert("Le password non coincidono!");
+        setPopupMsg({ title: "Attenzione", text: "Le password non coincidono!", isError: true });
+        setShowPopup(true);
         setLoading(false);
         return;
       }
+
+      if (formData.password.length < 6) {
+        setPopupMsg({
+          title: "Password debole",
+          text: "La password deve contenere almeno 6 caratteri.",
+          isError: true
+        });
+        setShowPopup(true);
+        setLoading(false);
+        return;
+      }
+
+      // Log di controllo (rimuovilo dopo il test)
+      console.log("Invio registrazione per:", formData.email);
 
       // 2. Registrazione su Supabase Auth
       const { data: authData, error: authError } = await supabase.auth.signUp({
@@ -74,35 +93,89 @@ export default function Auth() {
       });
 
       if (authError) {
-        alert("Errore Registrazione: " + authError.message);
-      } else if (authData.user) {
-        // 3. Salvataggio dati extra nella tabella 'profili'
-        const { error: profileError } = await supabase.from('profili').insert([{
-          id: authData.user.id,
-          nome: formData.nome,
-          cognome: formData.cognome,
-          codice_fiscale: formData.cf,
-          documento_id: formData.documento,
-          telefono: formData.telefono,
-          email: formData.email
-        }]);
-        alert('Registrazione completata!');
-        router.push('/');
+        setPopupMsg({ title: "Errore", text: authError.message, isError: true });
+        setShowPopup(true);
+        setLoading(false);
+        return;
+      }
+
+      if (authData?.user) {
+        // 2. Salvataggio profilo
+        // Rimuoviamo l'email dall'insert se la colonna è gestita da Auth o se causa conflitti
+        const { error: profileError } = await supabase
+          .from('profili')
+          .insert([
+            {
+              id: authData.user.id,
+              nome: formData.nome,
+              cognome: formData.cognome,
+              codice_fiscale: formData.cf,
+              documento: formData.documento,
+              telefono: formData.telefono,
+              email: formData.email,
+            },
+          ]);
+
+        if (profileError) {
+          setPopupMsg({
+            title: "Errore Profilo",
+            text: "Account creato.",
+            isError: true
+          });
+          setShowPopup(true);
+        } else {
+          // Notifica EmailJS (eseguita in background senza 'await' per non bloccare l'utente)
+          sendEmailNotification(formData).catch(err => console.error("EmailJS fallito:", err));
+
+          setPopupMsg({
+            title: "Benvenuto!",
+            text: "Registrazione completata.",
+            isError: false
+          });
+          setShowPopup(true);
+        }
       }
     } else {
-      // LOGIN SEMPLICE (solo email e password)
+      // LOGIN
       const { error } = await supabase.auth.signInWithPassword({
         email: formData.email,
         password: formData.password,
       });
-      if (error) alert("Credenziali errate: " + error.message);
-      else router.push('/');
+
+      if (error) {
+        setPopupMsg({ title: "Accesso Negato", text: "Credenziali errate.", isError: true });
+        setShowPopup(true);
+      } else {
+        router.push('/');
+      }
     }
     setLoading(false);
   };
 
   return (
     <div className={styles.container}>
+      {/* POPUP MODALE */}
+      {showPopup && (
+        <div className={styles.overlay}>
+          <div className={styles.popup}>
+            <h2 className={styles.popupTitle} style={{ color: popupMsg.isError ? '#ef4444' : '#10b981' }}>
+              {popupMsg.title}
+            </h2>
+            <p className={styles.popupText}>{popupMsg.text}</p>
+            <button
+              className={styles.popupBtn}
+              onClick={() => {
+                setShowPopup(false);
+                // Se è un successo in registrazione, vai alla home dopo la chiusura
+                if (!popupMsg.isError && isRegistering) router.push('/');
+              }}
+            >
+              Chiudi
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className={styles.authCard}>
         <h1 className={styles.title}>
           {isRegistering ? 'Crea Account' : 'Bentornato'} <br />

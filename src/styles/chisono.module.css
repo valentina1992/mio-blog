@@ -1,19 +1,17 @@
-/* src/styles/chisono.module.css */
-
 .container {
-  height: calc(100vh - 180px); /* Stessa altezza della Home per bloccare lo scroll */
+  min-height: calc(100vh - 180px); /* Cambiato in min-height per il mobile */
   width: 100%;
-  overflow: hidden !important; /* Questo è il lucchetto totale dello scroll */
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #05090f;
+  padding: 60px 0; /* Aggiunto padding per respirare su mobile */
 }
 
 .contentWrapper {
   max-width: 1000px;
   width: 100%;
-  padding: 0 40px;
+  padding: 0 25px; /* Ridotto leggermente per mobile */
   margin: 0 auto;
 }
 
@@ -22,11 +20,12 @@
 }
 
 .title {
-  font-size: 3.5rem;
+  font-size: 2.2rem; /* Ridotto per mobile */
   font-weight: 800;
   color: white;
   margin-bottom: 20px;
   letter-spacing: -1px;
+  line-height: 1.2;
 }
 
 .highlight {
@@ -34,16 +33,17 @@
 }
 
 .description {
-  font-size: 1.1rem;
+  font-size: 1rem; /* Leggermente più piccolo su mobile */
   color: #94a3b8;
   line-height: 1.6;
   max-width: 750px;
 }
 
+/* GRID: Di base una colonna per mobile */
 .detailsGrid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px;
+  grid-template-columns: 1fr; 
+  gap: 30px;
   padding-top: 40px;
   border-top: 1px solid #111827;
 }
@@ -117,14 +117,47 @@
   background-color: #059669;
   color: white;
   font-weight: 700;
-  padding: 14px 45px;
+  padding: 14px 30px; /* Ridotto padding laterale per mobile */
   border-radius: 9999px;
   transition: all 0.3s ease;
   cursor: pointer;
   border: none;
+  width: 100%; /* Bottone largo su mobile */
+  max-width: 400px;
 }
 
 .btnContact:hover {
   background-color: #10b981;
   transform: scale(1.03);
+}
+
+/* --- MEDIA QUERIES PER DESKTOP (Sopra i 768px) --- */
+@media (min-width: 768px) {
+  .container {
+    height: calc(100vh - 180px); /* Ripristina l'altezza fissa */
+    overflow: hidden !important; /* Blocca lo scroll su PC */
+    padding: 0;
+  }
+
+  .contentWrapper {
+    padding: 0 40px;
+  }
+
+  .title {
+    font-size: 3.5rem; /* Torna alla tua dimensione originale */
+  }
+
+  .description {
+    font-size: 1.1rem;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1.2fr 0.8fr; /* Torna alle tue due colonne */
+    gap: 40px;
+  }
+
+  .btnContact {
+    width: auto; /* Torna alla larghezza naturale */
+    padding: 14px 45px;
+  }
 }

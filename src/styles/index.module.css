@@ -1,17 +1,16 @@
 .containerHome {
-  height: calc(100vh - 200px); /* Regola questo valore se vedi ancora scroll */
+  min-height: calc(100vh - 200px); /* Cambiato in min-height per permettere lo scroll su mobile */
   width: 100%;
-  overflow: hidden !important; 
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #05090f;
+  padding: 40px 20px; /* Aggiunto padding per non far toccare i bordi su mobile */
 }
 
 .mainContent {
   width: 100%;
   max-width: 1200px;
-  padding: 0 40px;
   margin: 0 auto;
 }
 
@@ -21,12 +20,12 @@
 }
 
 .title {
-  font-size: 4rem;
+  font-size: 2.5rem; /* Dimensione ridotta per mobile */
   font-weight: 900;
   color: white;
   margin-bottom: 15px;
-  line-height: 1;
-  letter-spacing: -2px;
+  line-height: 1.1;
+  letter-spacing: -1px;
 }
 
 .gradientText {
@@ -37,15 +36,15 @@
 
 .subtitle {
   color: #94a3b8;
-  font-size: 1.1rem;
+  font-size: 1rem;
   max-width: 600px;
   margin: 0 auto;
 }
 
 .gridHome {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  grid-template-columns: 1fr; /* Una sola colonna su mobile */
+  gap: 20px;
 }
 
 .cardHome {
@@ -99,4 +98,32 @@
   color: #10b981;
   font-weight: bold;
   font-size: 12px;
+}
+
+/* --- MEDIA QUERIES PER DESKTOP (Sopra i 768px) --- */
+@media (min-width: 768px) {
+  .containerHome {
+    height: calc(100vh - 200px);
+    overflow: hidden !important;
+    padding: 0;
+  }
+
+  .mainContent {
+    padding: 0 40px;
+  }
+
+  .title {
+    font-size: 4rem; /* Torna alla tua dimensione originale */
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .gridHome {
+    grid-template-columns: repeat(3, 1fr); /* Torna alle tue 3 colonne */
+    gap: 25px;
+  }
 }

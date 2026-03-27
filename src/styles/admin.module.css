@@ -1,77 +1,85 @@
+/* --- CONFIGURAZIONE BASE E CONTENITORE --- */
 .container {
     min-height: 100vh;
     background-color: #05090f;
-    padding: 120px 40px;
+    font-family: 'Inter', sans-serif;
+    padding: 80px 15px;
+    /* Padding ridotto per mobile */
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* Centra la tabella nello schermo */
-    font-family: 'Inter', sans-serif;
+}
+
+.mainTitle {
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 1200px;
 }
 
 .section {
     width: 100%;
     max-width: 1200px;
-    /* <--- Leggermente più larga per far respirare i dati */
     margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Spazio tra le card su mobile */
 }
 
-.mainTitle {
-    width: 100%;
-    max-width: 1000px;
-    color: white;
-    margin-bottom: 20px;
-    font-size: 2.5rem;
-    /* Titolo più grande */
-    font-weight: 900;
-}
+/* --- CONFIGURAZIONE MOBILE (Il problema dello screenshot) --- */
 
-/* GRIGLIA FORMATO LARGE */
-.gridHeader,
-.gridRow {
-    display: grid;
-    /* Proporzioni riviste: Data(120), Cliente(250), Impresa(180), Tipo(150), Oggetto(Libero), Bottone(120) */
-    grid-template-columns: 120px 250px 180px 150px 1fr 120px;
-    gap: 20px;
-    align-items: center;
-    padding: 20px 25px;
-    /* Più spazio interno per riga */
-    background: #09111b;
-    border: 1px solid #1e293b;
-}
-
+/* Nascondiamo l'header su mobile */
 .gridHeader {
-    background: #0f172a;
-    color: #94a3b8;
-    font-weight: 800;
-    font-size: 0.85rem;
-    /* Header più leggibile */
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 12px 12px 0 0;
+    display: none;
 }
 
+/* La riga diventa una Card pulita */
 .gridRow {
-    border-top: none;
-    color: #e2e8f0;
-    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    background: #0d111b;
+    /* Grigio leggermente più chiaro dello sfondo */
+    border: 1px solid #1e293b;
+    border-radius: 12px !important;
+    /* Forza bordi arrotondati su ogni card */
+    padding: 25px;
+    gap: 15px;
+    /* Spazio verticale tra i dati nella card */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
 
-.gridRow:last-child {
-    border-radius: 0 0 12px 12px;
-}
-
-.gridRow:hover {
-    background: #111a27;
-}
-
-/* TESTO INGRANDITO */
+/* Allineamento Cella: Etichetta a sinistra, dato a destra */
 .cell {
-    font-size: 1rem;
-    /* Font standard portato a 16px circa */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: flex;
+    justify-content: space-between;
+    /* Spinge dato ed etichetta agli opposti */
+    align-items: center;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    text-align: right;
+    /* Allinea i valori a destra */
+    overflow: visible;
+    /* Togliamo ellipsis su mobile */
+    white-space: normal;
+}
+
+/* Etichette Card (Data:, Cliente:, ecc.) - Sistemiamo dimensioni e peso */
+.cell::before {
+    content: attr(data-label);
+    font-weight: 800;
+    /* Molto spesso */
+    font-size: 0.75rem;
+    /* Più piccolo per non rubare scena */
+    color: #64748b;
+    /* Grigio scuro per contrasto */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 15px;
+    /* Spazio dal dato */
+    text-align: left;
 }
 
 .emailCell {
@@ -79,43 +87,176 @@
     font-weight: 600;
 }
 
-/* BADGE PIÙ GRANDE */
+/* Badge Sistemato */
 .badge {
     background: #064e3b;
     color: #34d399;
     font-size: 0.75rem;
-    padding: 6px 12px;
+    padding: 6px 14px;
     border-radius: 6px;
-    text-align: center;
     font-weight: 700;
     display: inline-block;
-    width: 100%;
+    text-align: center;
 }
 
-/* BOTTONE ELIMINA PIÙ VISIBILE */
+/* Bottone Elimina: Pulito e Professionale */
 .btnDel {
-    background: #7f1d1d;
-    color: #fca5a5;
-    border: 1px solid #991b1b;
-    padding: 10px 0;
+    background: #ef4444;
+    /* Rosso vibrante per pericolo */
+    color: white;
+    border: none;
+    padding: 10px 20px;
     border-radius: 8px;
     font-size: 0.8rem;
     font-weight: 800;
     cursor: pointer;
-    width: 100%;
     text-align: center;
     transition: all 0.2s;
+    width: 100%;
+    /* Largo su mobile per essere cliccato col pollice */
 }
 
 .btnDel:hover {
-    background: #b91c1c;
-    color: white;
-    transform: scale(1.05);
+    background: #dc2626;
 }
 
-.empty {
-    padding: 60px;
-    text-align: center;
-    color: #475569;
-    font-size: 1.1rem;
+/* --- CONFIGURAZIONE DESKTOP (Riappare la Tabella) --- */
+@media (min-width: 1024px) {
+    .container {
+        padding: 120px 40px;
+        /* Torna il padding originale su PC */
+    }
+
+    .section {
+        background: #09111b;
+        /* Torna il box unico */
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        overflow: hidden;
+        gap: 0;
+    }
+
+    .gridHeader {
+        display: grid;
+        /* Riappare l'header */
+    }
+
+    .gridHeader,
+    .gridRow {
+        display: grid;
+        /* Ripristiniamo le proporzioni originali */
+        grid-template-columns: 120px 250px 180px 150px 1fr 120px;
+        gap: 15px;
+        align-items: center;
+        padding: 15px 25px;
+        margin-bottom: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .gridHeader {
+        background: #0f172a;
+        color: #94a3b8;
+        font-weight: 800;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .gridRow {
+        border-top: 1px solid #1e293b;
+        border-radius: 0 !important;
+        /* Rimuoviamo arrotondamento card */
+    }
+
+    .gridRow:last-child {
+        border-bottom: none;
+    }
+
+    /* Rimuoviamo il comportamento card su desktop */
+    .cell {
+        display: block;
+        color: #e2e8f0;
+        font-size: 0.95rem;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cell::before {
+        display: none;
+        /* Nasconde le etichette (Data:, Cliente:) */
+    }
+
+    .badge {
+        background: #064e3b;
+        color: #34d399;
+        font-size: 0.8rem;
+        /* Leggermente più piccolo */
+        padding: 6px 10px;
+        /* Più stretto */
+        border-radius: 6px;
+        font-weight: 700;
+        display: inline-block;
+        width: auto;
+        /* IMPORTANTE: togli 100% */
+        min-width: 80px;
+        /* Larghezza minima per coerenza */
+        text-align: center;
+    }
+
+    .btnDel {
+        width: 100%;
+        /* Bottone occupa tutta la colonna su PC */
+    }
+}
+
+.loaderContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 60vh;
+    /* Centra lo spinner nell'area della dashboard */
+    gap: 20px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(16, 185, 129, 0.1);
+    border-left-color: #10b981;
+    /* Il tuo verde highlight */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.loaderText {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
 }

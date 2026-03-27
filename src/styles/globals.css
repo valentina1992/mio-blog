@@ -1,26 +1,47 @@
 @import "tailwindcss";
-/* 1. Reset Colori (Dark Mode by default) */
+
 :root {
-  --background: #020617; /* Slate 950 */
-  --foreground: #f8fafc; /* Slate 50 */
+  --background: #020617;
+  --foreground: #f8fafc;
 }
 
-/* BLOCCO TOTALE SCROLL */
+/* RESET BASE */
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
   width: 100%;
-  overflow: hidden !important; /* Questo uccide lo scroll per sempre */
-  position: fixed; /* Impedisce rimbalzi su mobile */
+  background-color: var(--background);
 }
 
-/* Nasconde la barra di scorrimento mantenendo la funzionalità */
+/* --- GESTIONE RESPONSIVE DELLO SCROLL --- */
+/* Di base (Mobile/Tablet): Lo scroll è ABILITATO */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden; /* Evita oscillazioni laterali fastidiose */
+  overflow-y: auto;   /* Permette lo scorrimento verticale */
+  position: relative; /* Rimuove il 'fixed' che bloccava il dito */
+  -webkit-overflow-scrolling: touch; /* Rende lo scroll fluido su iPhone */
+}
+
+
+/* Solo su Desktop (Schermi grandi): Ripristiniamo il tuo blocco totale */
+@media (min-width: 1024px) {
+  html, body {
+    height: 100%;
+    overflow: hidden !important; /* Il lucchetto torna solo su schermi grandi */
+    position: fixed; 
+  }
+}
+
+/* --- UTILITY --- */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
 
 .no-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }

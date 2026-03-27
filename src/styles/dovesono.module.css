@@ -1,31 +1,32 @@
 .container {
-  height: calc(100vh - 180px); /* Stessa altezza della Home per coerenza */
+  min-height: calc(100vh - 180px); /* Cambiato in min-height per il mobile */
   width: 100%;
-  overflow: hidden !important;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #05090f;
+  padding: 60px 0; /* Aggiunto padding per il respiro verticale su mobile */
 }
 
 .contentWrapper {
   max-width: 1100px;
   width: 100%;
-  padding: 0 40px;
+  padding: 0 25px; /* Ridotto leggermente per mobile */
   margin: 0 auto;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 40px; /* Ridotto leggermente rispetto ai 50px */
 }
 
 .title {
-  font-size: 3.5rem;
+  font-size: 2.2rem; /* Ridotto per mobile */
   font-weight: 800;
   color: white;
   margin-bottom: 20px;
   letter-spacing: -1px;
+  line-height: 1.1;
 }
 
 .highlight {
@@ -34,23 +35,24 @@
 
 .subtitle {
   color: #94a3b8;
-  font-size: 1.1rem;
+  font-size: 1rem; /* Leggermente più piccolo su mobile */
   max-width: 700px;
   margin: 0 auto;
   line-height: 1.6;
 }
 
+/* GRID: Di base una colonna per mobile */
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1fr;
+  gap: 25px; /* Gap ridotto per mobile */
   align-items: stretch;
 }
 
 .cardLogistica {
   background: #09111b;
   border: 1px solid #1e293b;
-  padding: 40px;
+  padding: 30px; /* Ridotto da 40px per mobile */
   border-radius: 30px;
   display: flex;
   flex-direction: column;
@@ -60,7 +62,7 @@
 .cardMetodo {
   background: rgba(9, 17, 27, 0.4);
   border: 1px solid #1e293b;
-  padding: 40px;
+  padding: 30px; /* Ridotto da 40px per mobile */
   border-radius: 30px;
   display: flex;
   flex-direction: column;
@@ -105,4 +107,34 @@
   background: #10b981;
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* --- MEDIA QUERIES PER DESKTOP (Sopra i 768px) --- */
+@media (min-width: 768px) {
+  .container {
+    height: calc(100vh - 180px); /* Ripristina l'altezza bloccata */
+    overflow: hidden !important;
+    padding: 0;
+  }
+
+  .contentWrapper {
+    padding: 0 40px;
+  }
+
+  .title {
+    font-size: 3.5rem; /* Torna alla tua dimensione originale */
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr; /* Ripristina le due colonne */
+    gap: 40px;
+  }
+
+  .cardLogistica, .cardMetodo {
+    padding: 40px;
+  }
 }
