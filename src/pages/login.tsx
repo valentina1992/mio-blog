@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../utils/supabaseClient';
 import { useRouter } from 'next/router';
 import styles from '../styles/auth.module.css';
+import emailjs from '@emailjs/browser'; // <--- AGGIUNTO IMPORT
 
 export default function Auth() {
   const router = useRouter();
@@ -30,6 +31,28 @@ export default function Auth() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // FUNZIONE PER INVIARE L'EMAIL DI NOTIFICA
+  const sendEmailNotification = async (data: any) => {
+    try {
+      await emailjs.send(
+        'service_g8rb6u4',   // Sostituisci con il tuo Service ID di EmailJS
+        'service_g8rb6u4',  // Sostituisci con il tuo Template ID
+        {
+          admin_name: "Valentina",
+          user_full_name: `${data.nome} ${data.cognome}`,
+          user_email: data.email,
+          user_cf: data.cf,
+          user_tel: data.telefono,
+          message: "Si è appena registrato un nuovo cliente nell'area riservata."
+        },
+        'ByehUq7P0joE5bXmW'    // Sostituisci con la tua Public Key
+      );
+      console.log('Email inviata all admin!');
+    } catch (error) {
+      console.error('Errore invio email:', error);
+    }
   };
 
   const handleAuth = async (e: React.FormEvent) => {

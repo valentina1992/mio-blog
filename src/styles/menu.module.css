@@ -1,0 +1,204 @@
+.nav {
+    background-color: #0f172a;
+    /* slate-900 */
+    border-bottom: 1px solid #334155;
+    /* slate-700 */
+    padding: 1rem;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.container {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #10b981;
+    /* emerald-400 */
+    text-decoration: none;
+    letter-spacing: -0.025em;
+    transition: color 0.2s;
+}
+
+.logo span {
+    color: #ffffff;
+}
+
+/* --- HAMBURGER ICON CUSTOM (PURO CSS) --- */
+
+/* Contenitore del tasto hamburger */
+.hamburger {
+    display: block;
+    /* Visibile su mobile */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    width: 40px;
+    /* Area cliccabile fissa */
+    height: 40px;
+    position: relative;
+    z-index: 60;
+}
+
+/* Le tre linee del menu */
+.hamburgerInner,
+.hamburgerInner::before,
+.hamburgerInner::after {
+    width: 24px;
+    /* Lunghezza esatta delle linee */
+    height: 2px;
+    /* Spessore delle linee */
+    background-color: white;
+    /* Colore delle linee */
+    border-radius: 2px;
+    position: absolute;
+    transition: all 0.3s ease-in-out;
+    /* Animazione fluida */
+}
+
+/* Linea centrale */
+.hamburgerInner {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Centra perfettamente */
+}
+
+/* Linea superiore (prima) */
+.hamburgerInner::before {
+    content: '';
+    top: -8px;
+    /* Spazio esatto sopra la centrale */
+    left: 0;
+}
+
+/* Linea inferiore (dopo) */
+.hamburgerInner::after {
+    content: '';
+    bottom: -8px;
+    /* Spazio esatto sotto la centrale */
+    left: 0;
+}
+
+/* --- ANIMAZIONE QUANDO IL MENU È APERTO (isOpen) --- */
+
+/* Quando il menu è aperto, nascondiamo la linea centrale */
+.hamburgerOpen .hamburgerInner {
+    background-color: transparent;
+}
+
+/* La linea superiore ruota di 45 gradi e scende al centro */
+.hamburgerOpen .hamburgerInner::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+/* La linea inferiore ruota di -45 gradi e sale al centro */
+.hamburgerOpen .hamburgerInner::after {
+    bottom: 0;
+    transform: rotate(-45deg);
+}
+
+/* --- MEDIA QUERY PER DESKTOP --- */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+        /* Scompare su PC */
+    }
+
+    /* ... resto del tuo CSS desktop ... */
+}
+
+/* Links Desktop - Nascosti di base */
+.desktopMenu {
+    display: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.link {
+    color: #f1f5f9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: #10b981;
+}
+
+/* Menu Mobile Dropdown */
+.mobileMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #1e293b;
+}
+
+.btnAccedi,
+.btnEsci {
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    width: 100%;
+}
+
+.btnAccedi {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btnEsci {
+    background-color: #dc2626;
+    color: white;
+}
+
+.dashboardLink {
+    color: #fbbf24;
+    font-weight: 700;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+
+/* --- MEDIA QUERIES PER DESKTOP --- */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+        /* Scompare su PC */
+    }
+
+    .desktopMenu {
+        display: flex;
+        /* Appare su PC */
+    }
+
+    .mobileMenu {
+        display: none;
+        /* Mai visibile su PC */
+    }
+
+    .btnAccedi,
+    .btnEsci {
+        width: auto;
+        /* Torna stretto su PC */
+    }
+}
