@@ -1,0 +1,121 @@
+.container {
+    min-height: 100vh;
+    background-color: #05090f;
+    padding: 120px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centra la tabella nello schermo */
+    font-family: 'Inter', sans-serif;
+}
+
+.section {
+    width: 100%;
+    max-width: 1200px;
+    /* <--- Leggermente più larga per far respirare i dati */
+    margin-bottom: 60px;
+}
+
+.mainTitle {
+    width: 100%;
+    max-width: 1000px;
+    color: white;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    /* Titolo più grande */
+    font-weight: 900;
+}
+
+/* GRIGLIA FORMATO LARGE */
+.gridHeader,
+.gridRow {
+    display: grid;
+    /* Proporzioni riviste: Data(120), Cliente(250), Impresa(180), Tipo(150), Oggetto(Libero), Bottone(120) */
+    grid-template-columns: 120px 250px 180px 150px 1fr 120px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 25px;
+    /* Più spazio interno per riga */
+    background: #09111b;
+    border: 1px solid #1e293b;
+}
+
+.gridHeader {
+    background: #0f172a;
+    color: #94a3b8;
+    font-weight: 800;
+    font-size: 0.85rem;
+    /* Header più leggibile */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 12px 12px 0 0;
+}
+
+.gridRow {
+    border-top: none;
+    color: #e2e8f0;
+    transition: background 0.2s;
+}
+
+.gridRow:last-child {
+    border-radius: 0 0 12px 12px;
+}
+
+.gridRow:hover {
+    background: #111a27;
+}
+
+/* TESTO INGRANDITO */
+.cell {
+    font-size: 1rem;
+    /* Font standard portato a 16px circa */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.emailCell {
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* BADGE PIÙ GRANDE */
+.badge {
+    background: #064e3b;
+    color: #34d399;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 700;
+    display: inline-block;
+    width: 100%;
+}
+
+/* BOTTONE ELIMINA PIÙ VISIBILE */
+.btnDel {
+    background: #7f1d1d;
+    color: #fca5a5;
+    border: 1px solid #991b1b;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.btnDel:hover {
+    background: #b91c1c;
+    color: white;
+    transform: scale(1.05);
+}
+
+.empty {
+    padding: 60px;
+    text-align: center;
+    color: #475569;
+    font-size: 1.1rem;
+}

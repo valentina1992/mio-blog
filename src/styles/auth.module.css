@@ -1,0 +1,138 @@
+.container {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #05090f;
+  padding: 40px 20px;
+}
+
+.formSimple {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.authCard {
+  width: 100%;
+  max-width: 650px;
+  /* Più largo per le due colonne */
+  padding: 40px;
+  background-color: #09111b;
+  border-radius: 30px;
+  border: 1px solid #1e293b;
+  transition: max-width 0.3s ease-in-out;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  letter-spacing: -1px;
+}
+
+.highlight {
+  color: #10b981;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* I campi Email, Password e bottoni occupano tutta la riga */
+.fullWidth {
+  grid-column: span 2;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #05090f;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  color: white;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.error {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.submitBtn {
+  grid-column: span 2;
+  /* Il bottone occupa tutto lo spazio */
+  margin-top: 10px;
+  background-color: #059669;
+  color: white;
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.submitBtn:hover {
+  background-color: #10b981;
+}
+
+.submitBtn:active {
+  transform: scale(0.98);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggleContainer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #1e293b;
+  text-align: center;
+}
+
+.toggleBtn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.toggleBtn:hover {
+  color: #10b981;
+}

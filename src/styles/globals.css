@@ -1,0 +1,26 @@
+@import "tailwindcss";
+/* 1. Reset Colori (Dark Mode by default) */
+:root {
+  --background: #020617; /* Slate 950 */
+  --foreground: #f8fafc; /* Slate 50 */
+}
+
+/* BLOCCO TOTALE SCROLL */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden !important; /* Questo uccide lo scroll per sempre */
+  position: fixed; /* Impedisce rimbalzi su mobile */
+}
+
+/* Nasconde la barra di scorrimento mantenendo la funzionalità */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
